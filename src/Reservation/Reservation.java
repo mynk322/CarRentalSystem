@@ -22,6 +22,7 @@ public class Reservation {
         this.dateBookedFrom = dateBookedFrom;
         this.dateBookedTo = dateBookedTo;
         this.reservationType = reservationType;
+        this.reservationStatus = ReservationStatus.SCHEDULED;
     }
 
     public int getReservationId() {

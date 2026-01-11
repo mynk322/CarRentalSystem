@@ -15,8 +15,8 @@ public class UPIPaymentStrategy implements PaymentStrategy{
         // Logic for processing UPI payment
         System.out.println("Processing UPI payment of amount: " + paymentAmount);
         // Here, you would integrate with a UPI payment gateway
-        return new Payment(paymentIdGenerator.get(),
-                Bill.getBillId(),
+        return new Payment(paymentIdGenerator.getAndIncrement(),
+                bill.getBillId(),
                 paymentAmount, PaymentMode.UPI, new Date());
     }
 }

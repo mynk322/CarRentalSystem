@@ -29,7 +29,7 @@ public class Bill {
         this.billPaid = false;
     }
     // ----------------- Getters / Setters -----------------
-    public static int getBillId() {
+    public int getBillId() {
         return billId;
     }
     public int getReservationId() {

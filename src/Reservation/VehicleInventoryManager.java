@@ -2,6 +2,7 @@ package Reservation;
 
 import Repository.ReservationRepository;
 import entity.Vehicle;
+import enums.ReservationStatus;
 import enums.VehicleStatus;
 import enums.VehicleType;
 
@@ -34,7 +35,28 @@ public class VehicleInventoryManager {
         Vehicle vehicle = vehicles.get(vehicleId);
         if (vehicle == null) return false;
         if (vehicle.getVehicleStatus() == enums.VehicleStatus.MAINTENANCE) return false;
-        // For simplicity, assuming no reservations exist
+        
+        // Check for date conflicts with existing reservations
+        if (reservationRepository != null) {
+            List<Reservation> existingReservations = reservationRepository.getAll().values().stream()
+                    .filter(r -> r.getVehicleId() == vehicleId)
+                    .filter(r -> r.getReservationStatus() != ReservationStatus.CANCELLED)
+                    .filter(r -> r.getReservationStatus() != ReservationStatus.COMPLETED)
+                    .toList();
+            
+            // Check if the requested dates overlap with any existing reservation
+            for (Reservation existingReservation : existingReservations) {
+                LocalDate existingFrom = existingReservation.getDateBookedFrom();
+                LocalDate existingTo = existingReservation.getDateBookedTo();
+                
+                // Check for overlap: new reservation overlaps if it starts before existing ends
+                // and ends after existing starts
+                if (!(to.isBefore(existingFrom) || from.isAfter(existingTo))) {
+                    return false; // Dates overlap
+                }
+            }
+        }
+        
         return true;
     }
 
